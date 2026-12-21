@@ -30,4 +30,8 @@ public interface DuckRepository extends JpaRepository<Duck, Integer> {
     int addOrMergeDuck(@Param("color") String color, @Param("size") String size, @Param("price") BigDecimal price,
             @Param("quantity") Integer quantity );
 
+
+    Optional<Duck> findFirstByColorAndSizeAndDeletedFalseOrderByPriceAsc(DuckColor color, DuckSize size);
+
+
 }

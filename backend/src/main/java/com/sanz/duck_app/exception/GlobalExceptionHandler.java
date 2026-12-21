@@ -74,11 +74,7 @@ public class GlobalExceptionHandler {
             DataIntegrityViolationException exception,
             HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.CONFLICT,
-                ErrorMessages.DATA_CONFLICT,
-                request
-        );
+        return buildErrorResponse(HttpStatus.CONFLICT, ErrorMessages.DATA_CONFLICT, request);
     }
 
     // 500 - Unexpected errors

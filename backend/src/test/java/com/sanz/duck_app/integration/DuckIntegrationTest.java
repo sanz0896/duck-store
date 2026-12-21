@@ -42,15 +42,15 @@ class DuckIntegrationTest {
     @Test
     void shouldPersistNewDuck() {
 
-        DuckRequest request = new DuckRequest(DuckColor.Red, DuckSize.Large, new BigDecimal("10.50"), 20);
+        DuckRequest request = new DuckRequest(DuckColor.RED, DuckSize.XLARGE, new BigDecimal("10.50"), 20);
 
         DuckResponse response = duckService.addDuck(request);
         assertNotNull(response.id());
 
         Duck savedDuck = duckRepository.findById(response.id()) .orElseThrow();
 
-        assertEquals(DuckColor.Red, savedDuck.getColor());
-        assertEquals(DuckSize.Large, savedDuck.getSize());
+        assertEquals(DuckColor.RED, savedDuck.getColor());
+        assertEquals(DuckSize.XLARGE, savedDuck.getSize());
         assertEquals(new BigDecimal("10.50"), savedDuck.getPrice());
         assertEquals(20, savedDuck.getQuantity());
     }
@@ -58,8 +58,8 @@ class DuckIntegrationTest {
     @Test
     void shouldMergeQuantityForExistingDuck() {
 
-        DuckRequest firstRequest = new DuckRequest(DuckColor.Red, DuckSize.Large, new BigDecimal("10.50"), 20);
-        DuckRequest secondRequest = new DuckRequest(DuckColor.Red, DuckSize.Large, new BigDecimal("10.50"), 15);
+        DuckRequest firstRequest = new DuckRequest(DuckColor.RED, DuckSize.XLARGE, new BigDecimal("10.50"), 20);
+        DuckRequest secondRequest = new DuckRequest(DuckColor.RED, DuckSize.XLARGE, new BigDecimal("10.50"), 15);
 
         DuckResponse first = duckService.addDuck(firstRequest);
         DuckResponse second = duckService.addDuck(secondRequest);
@@ -91,7 +91,7 @@ class DuckIntegrationTest {
                     ready.countDown();
                     start.await();
 
-                    duckService.addDuck(new DuckRequest(DuckColor.Green, DuckSize.Medium, new BigDecimal("12.50"), quantityPerRequest));
+                    duckService.addDuck(new DuckRequest(DuckColor.GREEN, DuckSize.MEDIUM, new BigDecimal("12.50"), quantityPerRequest));
                     return null;
                 }));
             }
@@ -108,7 +108,7 @@ class DuckIntegrationTest {
         }
 
         List<Duck> ducks = duckRepository
-                .findByColorAndSizeAndPrice(DuckColor.Green, DuckSize.Medium, new BigDecimal("12.50"))
+                .findByColorAndSizeAndPrice(DuckColor.GREEN, DuckSize.MEDIUM, new BigDecimal("12.50"))
                 .stream()
                 .toList();
 
@@ -119,7 +119,7 @@ class DuckIntegrationTest {
     @Test
     void shouldSoftDeleteDuckAndExcludeItFromListing() {
 
-        DuckResponse created = duckService.addDuck(new DuckRequest(DuckColor.Yellow, DuckSize.Small, new BigDecimal("8.50"), 10));
+        DuckResponse created = duckService.addDuck(new DuckRequest(DuckColor.YELLOW, DuckSize.SMALL, new BigDecimal("8.50"), 10));
         duckService.deleteDuck(created.id());
 
         Duck deletedDuck = duckRepository.findById(created.id()).orElseThrow();
