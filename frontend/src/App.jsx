@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
 
@@ -10,8 +9,8 @@ import {
 } from "./services/duckService";
 
 const initialForm = {
-  color: "Red",
-  size: "XLarge",
+  color: "RED",
+  size: "XLARGE",
   price: "",
   quantity: ""
 };
@@ -90,8 +89,7 @@ function App() {
       return;
     }
 
-    if (!Number.isInteger(quantity) ||
-        quantity < (editingDuck ? 0 : 1)) {
+    if (!Number.isInteger(quantity) || quantity < (editingDuck ? 0 : 1)) {
       setFormError(
           editingDuck
               ? "Quantity cannot be negative."
@@ -188,9 +186,7 @@ function App() {
                       <td>{duck.id}</td>
                       <td>{duck.color}</td>
                       <td>{duck.size}</td>
-                      <td>
-                        ${Number(duck.price).toFixed(2)}
-                      </td>
+                      <td>${Number(duck.price).toFixed(2)}</td>
                       <td>{duck.quantity}</td>
 
                       <td>
@@ -234,10 +230,10 @@ function App() {
                         onChange={handleChange}
                         disabled={!!editingDuck}
                     >
-                      <option value="Red">Red</option>
-                      <option value="Green">Green</option>
-                      <option value="Yellow">Yellow</option>
-                      <option value="Black">Black</option>
+                      <option value="RED">Red</option>
+                      <option value="GREEN">Green</option>
+                      <option value="YELLOW">Yellow</option>
+                      <option value="BLACK">Black</option>
                     </select>
                   </div>
 
@@ -250,11 +246,11 @@ function App() {
                         onChange={handleChange}
                         disabled={!!editingDuck}
                     >
-                      <option value="XLarge">XLarge</option>
-                      <option value="Large">Large</option>
-                      <option value="Medium">Medium</option>
-                      <option value="Small">Small</option>
-                      <option value="XSmall">XSmall</option>
+                      <option value="XLARGE">XLarge</option>
+                      <option value="LARGE">Large</option>
+                      <option value="MEDIUM">Medium</option>
+                      <option value="SMALL">Small</option>
+                      <option value="XSMALL">XSmall</option>
                     </select>
                   </div>
 
