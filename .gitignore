@@ -13,3 +13,7 @@ dist/
 # IDE
 .idea/
 .vscode/
+
+# Java / Maven
+target/
+**/target/
