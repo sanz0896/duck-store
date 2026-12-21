@@ -39,8 +39,8 @@ class DuckServiceTest {
     @BeforeEach
     void setUp() {
         duck = new Duck();
-        duck.setColor(DuckColor.Red);
-        duck.setSize(DuckSize.Large);
+        duck.setColor(DuckColor.RED);
+        duck.setSize(DuckSize.XLARGE);
         duck.setPrice(new BigDecimal("10.50"));
         duck.setQuantity(20);
         duck.setDeleted(false);
@@ -55,7 +55,7 @@ class DuckServiceTest {
         List<DuckResponse> response = duckService.getAllDucks();
 
         assertEquals(1, response.size());
-        assertEquals(DuckColor.Red, response.get(0).color());
+        assertEquals(DuckColor.RED, response.get(0).color());
         assertEquals(20, response.get(0).quantity());
 
         verify(duckRepository).findByDeletedFalseOrderByQuantityAsc();
@@ -65,29 +65,29 @@ class DuckServiceTest {
     void shouldAddDuckAndReturnResponse() {
 
         DuckRequest request = new DuckRequest(
-                DuckColor.Red,
-                DuckSize.Large,
+                DuckColor.RED,
+                DuckSize.XLARGE,
                 new BigDecimal("10.50"),
                 20
         );
 
         when(duckRepository.findByColorAndSizeAndPrice(
-                DuckColor.Red,
-                DuckSize.Large,
+                DuckColor.RED,
+                DuckSize.XLARGE,
                 new BigDecimal("10.50")
         )).thenReturn(Optional.of(duck));
 
         DuckResponse response = duckService.addDuck(request);
 
         verify(duckRepository).addOrMergeDuck(
-                "Red",
-                "Large",
+                "RED",
+                "XLARGE",
                 new BigDecimal("10.50"),
                 20
         );
 
-        assertEquals(DuckColor.Red, response.color());
-        assertEquals(DuckSize.Large, response.size());
+        assertEquals(DuckColor.RED, response.color());
+        assertEquals(DuckSize.XLARGE, response.size());
         assertEquals(20, response.quantity());
     }
 
@@ -105,8 +105,8 @@ class DuckServiceTest {
         assertEquals(new BigDecimal("15.50"), response.price());
         assertEquals(40, response.quantity());
 
-        assertEquals(DuckColor.Red, response.color());
-        assertEquals(DuckSize.Large, response.size());
+        assertEquals(DuckColor.RED, response.color());
+        assertEquals(DuckSize.XLARGE, response.size());
 
         verify(duckRepository).save(duck);
     }
