@@ -12,15 +12,13 @@ public class ShippingStrategyResolver {
 
     private final Map<String, ShippingCostStrategy> shippingStrategies;
 
-    public ShippingStrategyResolver(
-            Map<String, ShippingCostStrategy> shippingStrategies) {
+    public ShippingStrategyResolver(Map<String, ShippingCostStrategy> shippingStrategies) {
         this.shippingStrategies = shippingStrategies;
     }
 
     public ShippingCostStrategy resolve(ShippingMode shippingMode) {
 
-        ShippingCostStrategy strategy =
-                shippingStrategies.get(shippingMode.name());
+        ShippingCostStrategy strategy = shippingStrategies.get(shippingMode.name());
 
         if (strategy == null) {
             throw new IllegalArgumentException("Unsupported shipping mode: " + shippingMode);

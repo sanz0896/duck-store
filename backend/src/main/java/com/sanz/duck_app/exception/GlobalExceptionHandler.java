@@ -18,90 +18,50 @@ public class GlobalExceptionHandler {
 
     // 400 - Invalid request
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorResponse> handleBadRequest(
-            IllegalArgumentException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException exception, HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.BAD_REQUEST,
-                exception.getMessage(),
-                request
-        );
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage(), request);
     }
 
     // 400 - Invalid JSON or enum value
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidRequest(
-            HttpMessageNotReadableException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleInvalidRequest(HttpMessageNotReadableException exception, HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.BAD_REQUEST,
-                ErrorMessages.INVALID_REQUEST,
-                request
-        );
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, ErrorMessages.INVALID_REQUEST, request);
     }
 
     // 404 - Duck not found
     @ExceptionHandler(DuckNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleDuckNotFound(
-            DuckNotFoundException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleDuckNotFound(DuckNotFoundException exception, HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.NOT_FOUND,
-                exception.getMessage(),
-                request
-        );
+        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request);
     }
 
     // 404 - Resource not found
     @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFound(
-            NoResourceFoundException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleResourceNotFound(NoResourceFoundException exception, HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.NOT_FOUND,
-                ErrorMessages.RESOURCE_NOT_FOUND,
-                request
-        );
+        return buildErrorResponse(HttpStatus.NOT_FOUND, ErrorMessages.RESOURCE_NOT_FOUND, request);
     }
 
     // 409 - Database constraint violation
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(
-            DataIntegrityViolationException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(DataIntegrityViolationException exception, HttpServletRequest request) {
 
         return buildErrorResponse(HttpStatus.CONFLICT, ErrorMessages.DATA_CONFLICT, request);
     }
 
     // 500 - Unexpected errors
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(
-            Exception exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleGeneralException(Exception exception, HttpServletRequest request) {
 
-        return buildErrorResponse(
-                HttpStatus.INTERNAL_SERVER_ERROR,
-                ErrorMessages.UNEXPECTED_ERROR,
-                request
-        );
+        return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, ErrorMessages.UNEXPECTED_ERROR, request);
     }
 
-    private ResponseEntity<ErrorResponse> buildErrorResponse(
-            HttpStatus status,
-            String message,
-            HttpServletRequest request) {
+    private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatus status, String message, HttpServletRequest request) {
 
-        ErrorResponse errorResponse = new ErrorResponse(
-                LocalDateTime.now(),
-                status.value(),
-                status.getReasonPhrase(),
-                message,
-                request.getRequestURI()
-        );
+        ErrorResponse errorResponse = new ErrorResponse(LocalDateTime.now(), status.value(), status.getReasonPhrase(),
+                message, request.getRequestURI());
 
         return ResponseEntity.status(status).body(errorResponse);
     }
